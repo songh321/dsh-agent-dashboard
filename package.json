@@ -1,0 +1,29 @@
+{
+  "name": "dsh-agent-dashboard",
+  "version": "0.2.0",
+  "description": "Agent Dashboard for DeepSeek Harness: a leader session that dispatches work to built-in-model subagent workers (no console subprocess), plus a side-by-side grid of real DSH sessions with split/float layouts and fullscreen file panes.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.5 <0.3.0-0 || >=0.2.2-rc.5 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
+    "client": {
+      "entry": "client",
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.5 <5",
+    "@deepseek-ai/dsh": ">=0.2.1-rc.5 <0.3.0-0 || >=0.2.2-rc.5 <0.3.0-0"
+  }
+}
